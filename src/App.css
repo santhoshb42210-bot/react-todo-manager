@@ -1,0 +1,143 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #444242;
+  color: #1e293b;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px 20px;
+}
+
+.todo-card {
+  width: 100%;
+  max-width: 650px;
+  background: rgb(216, 207, 207);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 30px #00000012;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin-bottom: 8px;
+  color: #2563eb;
+}
+
+.header p {
+  color: #000000;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #081d38;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 16px;
+}
+
+.add-btn {
+  background: #000000;
+  color: white;
+}
+
+.task-summary {
+  display: flex;
+  justify-content: space-between;
+  margin: 25px 0 15px;
+  color: #383838;
+  font-size: 14px;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ffffff;
+}
+
+.task-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.task-content input {
+  accent-color: #0747cf;
+}
+
+.completed {
+  text-decoration: line-through;
+  color: #647388;
+}
+
+.delete-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.empty-message {
+  text-align: center;
+  color: #94a3b8;
+  padding: 30px 0;
+}
+
+@media (max-width: 480px) {
+  .todo-card {
+    padding: 20px;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+}
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.filters button:hover {
+  background: #2563eb;
+  color: white;
+}
