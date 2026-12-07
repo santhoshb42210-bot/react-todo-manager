@@ -1,3 +1,17 @@
+/* ===== Design tokens ===== */
+:root {
+  --bg-deep: #070707;
+  --bg-mid: #1a1510;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f3e9dc;
+  --text-muted: #a8998a;
+  --accent: #c19a6b;
+  --accent-2: #e6c08f;
+  --danger: #e0674f;
+  --radius: 18px;
+}
 
 * {
   box-sizing: border-box;
@@ -5,9 +19,14 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #444242;
-  color: #1e293b;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, 'Times New Roman', Times, serif, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 15% -10%, rgba(193, 154, 107, 0.35), transparent 60%),
+    radial-gradient(800px 500px at 100% 110%, rgba(230, 192, 143, 0.22), transparent 60%),
+    linear-gradient(160deg, var(--bg-deep), var(--bg-mid));
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -18,29 +37,89 @@ body {
   padding: 70px 20px;
 }
 
+/* ===== Card with animated gradient border (the one showpiece) ===== */
 .todo-card {
+  position: relative;
   width: 100%;
   max-width: 650px;
-  background: rgb(216, 207, 207);
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 8px 30px #00000012;
+  padding: 32px;
+  border-radius: var(--radius);
+  background: rgba(14, 12, 10, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.6),
+    0 0 60px -20px rgba(193, 154, 107, 0.45);
+  animation: card-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+.todo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--angle, 0deg),
+    var(--accent),
+    var(--accent-2),
+    transparent 40%,
+    var(--accent)
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: spin-border 8s linear infinite;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-border {
+  to {
+    --angle: 360deg;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ===== Header ===== */
 .header {
   text-align: center;
   margin-bottom: 30px;
 }
 
 .header h1 {
-  margin-bottom: 8px;
-  color: #2563eb;
+  margin: 0 0 8px;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff6e8, var(--accent-2) 55%, var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .header p {
-  color: #000000;
+  margin: 0;
+  color: var(--text-muted);
 }
 
+/* ===== Form ===== */
 .task-form {
   display: flex;
   gap: 10px;
@@ -49,36 +128,103 @@ body {
 .task-form input {
   flex: 1;
   min-width: 0;
-  padding: 13px;
-  border: 1px solid #081d38;
-  border-radius: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   font-size: 15px;
+  color: var(--text);
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.task-form input::placeholder {
+  color: var(--text-muted);
+}
+
+.task-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface-hover);
+  box-shadow: 0 0 0 4px rgba(193, 154, 107, 0.25);
 }
 
 button {
   cursor: pointer;
   border: none;
-  border-radius: 8px;
-  padding: 11px 16px;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 600;
+  font-family: inherit;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s, color 0.2s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+button:focus-visible,
+.task-content input:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
 }
 
 .add-btn {
-  background: #000000;
-  color: white;
+  color: #14100b;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 20px -8px rgba(193, 154, 107, 0.8);
 }
 
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(230, 192, 143, 0.8);
+}
+
+/* ===== Summary ===== */
 .task-summary {
   display: flex;
   justify-content: space-between;
   margin: 25px 0 15px;
-  color: #383838;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
+/* ===== Filters ===== */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.filters button {
+  flex: 1;
+  padding: 9px 12px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.filters button:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+/* Add className="active" to the selected filter button in your JSX */
+.filters button.active {
+  color: #14100b;
+  background: linear-gradient(135deg, var(--accent), #a67b4b);
+  box-shadow: 0 6px 16px -6px rgba(193, 154, 107, 0.8);
+}
+
+/* ===== Task list ===== */
 .task-list {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: grid;
+  gap: 10px;
 }
 
 .task-item {
@@ -86,8 +232,29 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid #ffffff;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  animation: item-in 0.35s ease both;
+}
+
+.task-item:hover {
+  transform: translateX(4px);
+  background: var(--surface-hover);
+  border-color: rgba(193, 154, 107, 0.5);
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .task-content {
@@ -98,26 +265,45 @@ button {
 }
 
 .task-content input {
-  accent-color: #0747cf;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 .completed {
   text-decoration: line-through;
-  color: #647388;
+  text-decoration-color: var(--accent);
+  color: var(--text-muted);
+  opacity: 0.7;
 }
 
 .delete-btn {
-  background: #fee2e2;
-  color: #dc2626;
+  padding: 8px 12px;
+  color: var(--danger);
+  background: rgba(224, 103, 79, 0.12);
+}
+
+.delete-btn:hover {
+  color: #fff;
+  background: var(--danger);
+  box-shadow: 0 6px 16px -6px rgba(224, 103, 79, 0.8);
 }
 
 .empty-message {
   text-align: center;
-  color: #94a3b8;
-  padding: 30px 0;
+  color: var(--text-muted);
+  padding: 36px 0;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
 }
 
+/* ===== Mobile ===== */
 @media (max-width: 480px) {
+  .container {
+    padding: 40px 14px;
+  }
+
   .todo-card {
     padding: 20px;
   }
@@ -126,18 +312,13 @@ button {
     flex-direction: column;
   }
 }
-.filters {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
 
-.filters button {
-  background: #e2e8f0;
-  color: #334155;
-}
-
-.filters button:hover {
-  background: #2563eb;
-  color: white;
+/* ===== Respect reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
